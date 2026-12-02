@@ -7,6 +7,12 @@
   "enabledManagers": ["gomod", "npm", "mise", "github-actions"],
   "npmrc": "allow-remote=all",
   "npmrcMerge": true,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "semanticCommitType": "fix",
+    "automerge": true
+  },
 
   "packageRules": [
     {
@@ -20,10 +26,45 @@
       "automerge": false
     },
     {
+      "description": "Go modules are compiled into the shipped Lambda binary: use fix so release-please cuts a release",
+      "matchManagers": ["gomod"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "The gomod manager disables indirect modules by default; enable them so transitive fixes reach the Lambda binary",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "enabled": true,
+      "groupName": "go indirect dependencies",
+      "schedule": ["before 6am on monday"]
+    },
+    {
       "matchManagers": ["gomod"],
       "matchDepTypes": ["indirect"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Bump the go directive to the full new version (the default 'replace' never leaves ^1.x)",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Look up the mise Go toolchain from the same datasource as the go directive, so both see the same versions and release dates",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["go", "golang"],
+      "overrideDatasource": "golang-version",
+      "versioning": "semver",
+      "extractVersion": "^(?<version>.+)$"
+    },
+    {
+      "description": "Update the go directive in lambda/go.mod and the mise Go toolchain together in one PR",
+      "matchManagers": ["gomod", "mise"],
+      "matchDepNames": ["go", "golang"],
+      "matchDatasources": ["golang-version"],
+      "groupName": "go toolchain",
+      "semanticCommitType": "fix"
     },
     {
       "description": "TypeScript 7 (native compiler) is not yet supported by typescript-eslint and ts-jest; lift once both allow >=7",
