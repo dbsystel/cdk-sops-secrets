@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.9.3](https://github.com/dbsystel/cdk-sops-secrets/compare/v2.9.2...v2.9.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update all minor and patch ([#1454](https://github.com/dbsystel/cdk-sops-secrets/issues/1454)) ([9fa727c](https://github.com/dbsystel/cdk-sops-secrets/commit/9fa727cfe96c969830b5d442a6cf7739b1c20e27))
+* **deps:** update go module directive to v1.27.4 ([#1465](https://github.com/dbsystel/cdk-sops-secrets/issues/1465)) ([d07439a](https://github.com/dbsystel/cdk-sops-secrets/commit/d07439a4d4e25884e22424a1b5690f16f9f5000a))
+* **deps:** update module github.com/go-jose/go-jose/v4 to v4.1.6 [security] ([#1457](https://github.com/dbsystel/cdk-sops-secrets/issues/1457)) ([0a0efe7](https://github.com/dbsystel/cdk-sops-secrets/commit/0a0efe7b05e4dc43091407ccd4ef72401cb0b2a6))
+* **deps:** update module go.opentelemetry.io/otel to v1.47.0 [security] ([#1458](https://github.com/dbsystel/cdk-sops-secrets/issues/1458)) ([a4fd0c8](https://github.com/dbsystel/cdk-sops-secrets/commit/a4fd0c8b016c8a49f22840d8a8165ec80fc5eb85))
+* **deps:** update module go.opentelemetry.io/otel/sdk to v1.47.0 [security] ([#1459](https://github.com/dbsystel/cdk-sops-secrets/issues/1459)) ([d6cd400](https://github.com/dbsystel/cdk-sops-secrets/commit/d6cd40063642588f6b0b65bffd13f2aac5a81af6))
+* **deps:** update module golang.org/x/crypto to v0.59.0 [security] ([#1461](https://github.com/dbsystel/cdk-sops-secrets/issues/1461)) ([1fe6f0c](https://github.com/dbsystel/cdk-sops-secrets/commit/1fe6f0cb1d07506ac9dd0df6ac1d1771d4ad62d3))
+* **deps:** update module golang.org/x/net to v0.62.0 [security] ([#1462](https://github.com/dbsystel/cdk-sops-secrets/issues/1462)) ([cd9b693](https://github.com/dbsystel/cdk-sops-secrets/commit/cd9b693098160e8c20f34b0c1a18a6bd0668e856))
+* **deps:** update module google.golang.org/grpc to v1.83.1 [security] ([#1463](https://github.com/dbsystel/cdk-sops-secrets/issues/1463)) ([a51755c](https://github.com/dbsystel/cdk-sops-secrets/commit/a51755c0751323f4dbec671b446d60edfc5cae6b))
+* **deps:** update module google.golang.org/grpc to v1.83.2 [security] ([#1464](https://github.com/dbsystel/cdk-sops-secrets/issues/1464)) ([1ed3120](https://github.com/dbsystel/cdk-sops-secrets/commit/1ed3120bec5f2b4b80bbd4f569d30c19cc3f332b))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency renovate to v44.263.6 ([#1451](https://github.com/dbsystel/cdk-sops-secrets/issues/1451)) ([3efe7cc](https://github.com/dbsystel/cdk-sops-secrets/commit/3efe7ccaaea0041000090609d60cc23b84db3743))
+* **deps:** update dependency renovate to v45 ([#1452](https://github.com/dbsystel/cdk-sops-secrets/issues/1452)) ([1bfd9c0](https://github.com/dbsystel/cdk-sops-secrets/commit/1bfd9c0b16d36d494134a80df9df00292e111503))
+* **deps:** update dependency renovate to v45.6.6 ([#1456](https://github.com/dbsystel/cdk-sops-secrets/issues/1456)) ([e67004f](https://github.com/dbsystel/cdk-sops-secrets/commit/e67004ff2abe594977b1440861fffb1ee0ab5371))
+* **deps:** update dependency renovate to v45.7.0 ([#1466](https://github.com/dbsystel/cdk-sops-secrets/issues/1466)) ([78a2fb4](https://github.com/dbsystel/cdk-sops-secrets/commit/78a2fb42514b190304f1da5b65fa403a558f6f33))
+* **deps:** update dependency renovate to v45.8.0 ([#1467](https://github.com/dbsystel/cdk-sops-secrets/issues/1467)) ([b51491a](https://github.com/dbsystel/cdk-sops-secrets/commit/b51491a81936282904c4203e8e92679ee20da41d))
+* **renovate:** update indirect Go modules and sync Go version ([#1455](https://github.com/dbsystel/cdk-sops-secrets/issues/1455)) ([ab686c5](https://github.com/dbsystel/cdk-sops-secrets/commit/ab686c5e310ebc430ea403422dad5e6996feb39f))
+
 ## [2.9.2](https://github.com/dbsystel/cdk-sops-secrets/compare/v2.9.1...v2.9.2) (2026-11-27)
 
 
