@@ -82,6 +82,35 @@ go mod tidy
 go mod download
 '''
 
+[tasks."lambda:go-version-check"]
+description = "Check that the go directive in lambda/go.mod equals golang in mise.toml"
+# Renovate updates both in one "go toolchain" PR; this catches partial updates.
+# Warn-only until both versions have been synced once: to enforce, change the
+# default of GO_VERSION_SYNC_STRICT below to true.
+run = '''
+BASEPATH=$(git rev-parse --show-toplevel)
+STRICT="${GO_VERSION_SYNC_STRICT:-false}"
+GOMOD_VERSION=$(awk '$1 == "go" { print $2; exit }' "$BASEPATH/lambda/go.mod")
+MISE_VERSION=$(awk -F'"' '/^\[/ { tools = ($0 == "[tools]") } tools && /^golang[[:space:]]*=/ { print $2; exit }' "$BASEPATH/mise.toml")
+if [ -z "$GOMOD_VERSION" ] || [ -z "$MISE_VERSION" ]; then
+  echo "ERROR: could not read Go version (lambda/go.mod: '$GOMOD_VERSION', mise.toml: '$MISE_VERSION')"
+  exit 1
+fi
+if [ "$GOMOD_VERSION" = "$MISE_VERSION" ]; then
+  echo "Go version in sync: $GOMOD_VERSION"
+  exit 0
+fi
+MSG="go directive in lambda/go.mod ($GOMOD_VERSION) differs from golang in mise.toml ($MISE_VERSION)"
+if [ "$STRICT" = "true" ]; then
+  echo "ERROR: $MSG"
+  exit 1
+fi
+echo "WARNING: $MSG"
+if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+  echo "::warning file=lambda/go.mod::$MSG"
+fi
+'''
+
 [tasks."lambda:test"]
 description = "Run Go lambda tests"
 depends = ["lambda:deps"]
@@ -163,6 +192,7 @@ run = "npx prettier --check 'src/**/*.ts' 'test/**/*.ts'"
 [tasks.build]
 description = "Build (lambda, compile, test, lint, verify, package)"
 depends = [
+  "lambda:go-version-check",
   "reuse:lint",
   "verify",
   "jsii-pacmak:all"
