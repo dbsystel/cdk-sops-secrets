@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.9.4](https://github.com/dbsystel/cdk-sops-secrets/compare/v2.9.3...v2.9.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ci:** pass raw app token to publib-golang ([#1470](https://github.com/dbsystel/cdk-sops-secrets/issues/1470)) ([fa7dcdb](https://github.com/dbsystel/cdk-sops-secrets/commit/fa7dcdba4eb5caa33354d079c397305f5226d9c1))
+* **deps:** update all minor and patch ([#1468](https://github.com/dbsystel/cdk-sops-secrets/issues/1468)) ([20ca8fd](https://github.com/dbsystel/cdk-sops-secrets/commit/20ca8fd8c3f0504ea423a2f7a8d276421a29dd0e))
+
 ## [2.9.3](https://github.com/dbsystel/cdk-sops-secrets/compare/v2.9.2...v2.9.3) (2026-12-02)
 
 
