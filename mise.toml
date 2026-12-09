@@ -3,7 +3,7 @@
 CDK_DISABLE_CLI_TELEMETRY = "true"
 
 [tools]
-golang = "1.27.4"
+golang = "1.27.5"
 nodejs = "26.14.0"
 npm = "12.2.3"
 grype = "0.122.1"
