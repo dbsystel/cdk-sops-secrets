@@ -52,7 +52,7 @@
     "jest-junit": "^17.0.0",
     "jsii": "6.0.26",
     "jsii-diff": "1.143.0",
-    "jsii-docgen": "10.13.6",
+    "jsii-docgen": "10.13.7",
     "jsii-pacmak": "1.143.0",
     "jsii-rosetta": "6.0.29",
     "json-schema-to-typescript": "^16.0.0",
