@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.9.5](https://github.com/dbsystel/cdk-sops-secrets/compare/v2.9.4...v2.9.5) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update all minor and patch ([#1472](https://github.com/dbsystel/cdk-sops-secrets/issues/1472)) ([42aae12](https://github.com/dbsystel/cdk-sops-secrets/commit/42aae129228b1a05ae850565209e2e2b560829f1))
+* **deps:** update all minor and patch ([#1476](https://github.com/dbsystel/cdk-sops-secrets/issues/1476)) ([5f83dc6](https://github.com/dbsystel/cdk-sops-secrets/commit/5f83dc6021d2daed832525b782f139ba90434a4e))
+* **deps:** update go indirect dependencies ([#1469](https://github.com/dbsystel/cdk-sops-secrets/issues/1469)) ([5666df7](https://github.com/dbsystel/cdk-sops-secrets/commit/5666df7c306d143008c562666a6ca95b8fb6e33a))
+* **deps:** update go toolchain to v1.27.5 ([#1473](https://github.com/dbsystel/cdk-sops-secrets/issues/1473)) ([3ccc754](https://github.com/dbsystel/cdk-sops-secrets/commit/3ccc754a802994e0e3db7f87831bac6b39de3dc3))
+* **deps:** update module golang.org/x/net to v0.64.0 [security] ([#1478](https://github.com/dbsystel/cdk-sops-secrets/issues/1478)) ([00ca519](https://github.com/dbsystel/cdk-sops-secrets/commit/00ca519f267178a990b8aa66fe372f58ec86a2dd))
+
+
+### Miscellaneous Chores
+
+* **deps:** update all minor and patch ([#1475](https://github.com/dbsystel/cdk-sops-secrets/issues/1475)) ([23ac678](https://github.com/dbsystel/cdk-sops-secrets/commit/23ac678de83ebdf46e538a6eac5420a01496e298))
+
 ## [2.9.4](https://github.com/dbsystel/cdk-sops-secrets/compare/v2.9.3...v2.9.4) (2026-12-08)
 
 
