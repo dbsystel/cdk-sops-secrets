@@ -64,6 +64,19 @@ describe('keysFromSopsContent', () => {
   });
 });
 
+describe('keysFromSopsContent partitions', () => {
+  test.each([
+    'arn:aws-cn:kms:cn-north-1:123456789011:key/00000000-1234-4321-abcd-1234abcd12ab',
+    'arn:aws-us-gov:kms:us-gov-west-1:123456789011:key/00000000-1234-4321-abcd-1234abcd12ab',
+  ])('finds keys outside the aws partition: %s', (arn) => {
+    const stack = new Stack();
+    const content = `sops:\n  kms:\n    - arn: ${arn}\n`;
+    const result = Permissions.keysFromSopsContent(stack, content);
+    expect(result).toHaveLength(1);
+    expect(result[0].keyArn).toBe(arn);
+  });
+});
+
 describe('keysFromSopsContentAlias', () => {
   let stack: Stack;
 
@@ -101,6 +114,26 @@ describe('keysFromSopsContentAlias', () => {
       'arn:aws:kms:aws-region-1:123456789011:key/00000000-1234-4321-abcd-1234abcd12ab',
     );
     expect(result[0].keyId).toBe('00000000-1234-4321-abcd-1234abcd12ab');
+  });
+
+  test('finds aliases outside the aws partition', () => {
+    const lookup = jest
+      .spyOn(Key, 'fromLookup')
+      .mockReturnValue(
+        Key.fromKeyArn(
+          stack,
+          'Key',
+          'arn:aws-us-gov:kms:us-gov-west-1:123456789011:key/00000000-1234-4321-abcd-1234abcd12ab',
+        ),
+      );
+
+    const content =
+      'sops:\n  kms:\n    - arn: arn:aws-us-gov:kms:us-gov-west-1:123456789011:alias/team/sops\n';
+    const result = Permissions.keysFromSopsContentAlias(stack, content);
+    expect(result).toHaveLength(1);
+    expect(lookup).toHaveBeenCalledWith(stack, 'SopsAlias0', {
+      aliasName: 'alias/team/sops',
+    });
   });
 });
 
@@ -141,6 +174,50 @@ describe('parameters', () => {
         Template.fromStack(stack).findResources('AWS::IAM::ManagedPolicy'),
       ),
     ).toMatchSnapshot();
+  });
+
+  test('uses the stack partition in the parameter ARNs', () => {
+    Permissions.parameters(stack, ['/foo/bar', 'baz'], role);
+    Template.fromStack(stack).hasResourceProperties('AWS::IAM::ManagedPolicy', {
+      PolicyDocument: {
+        Statement: [
+          {
+            Action: 'ssm:PutParameter',
+            Effect: 'Allow',
+            Resource: [
+              {
+                'Fn::Join': [
+                  '',
+                  [
+                    'arn:',
+                    { Ref: 'AWS::Partition' },
+                    ':ssm:',
+                    { Ref: 'AWS::Region' },
+                    ':',
+                    { Ref: 'AWS::AccountId' },
+                    ':parameter/foo/bar',
+                  ],
+                ],
+              },
+              {
+                'Fn::Join': [
+                  '',
+                  [
+                    'arn:',
+                    { Ref: 'AWS::Partition' },
+                    ':ssm:',
+                    { Ref: 'AWS::Region' },
+                    ':',
+                    { Ref: 'AWS::AccountId' },
+                    ':parameter/baz',
+                  ],
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    });
   });
 
   test('1000 parameter - snapshot count', () => {

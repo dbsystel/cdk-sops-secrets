@@ -592,7 +592,9 @@ test('Multiple parameters from yaml file', () => {
               'Fn::Join': [
                 '',
                 [
-                  'arn:aws:ssm:',
+                  'arn:',
+                  { Ref: 'AWS::Partition' },
+                  ':ssm:',
                   { Ref: 'AWS::Region' },
                   ':',
                   { Ref: 'AWS::AccountId' },
@@ -604,7 +606,9 @@ test('Multiple parameters from yaml file', () => {
               'Fn::Join': [
                 '',
                 [
-                  'arn:aws:ssm:',
+                  'arn:',
+                  { Ref: 'AWS::Partition' },
+                  ':ssm:',
                   { Ref: 'AWS::Region' },
                   ':',
                   { Ref: 'AWS::AccountId' },
@@ -793,7 +797,9 @@ test('Multiple parameters from yaml file with custom key structure', () => {
               'Fn::Join': [
                 '',
                 [
-                  'arn:aws:ssm:',
+                  'arn:',
+                  { Ref: 'AWS::Partition' },
+                  ':ssm:',
                   { Ref: 'AWS::Region' },
                   ':',
                   { Ref: 'AWS::AccountId' },
@@ -805,7 +811,9 @@ test('Multiple parameters from yaml file with custom key structure', () => {
               'Fn::Join': [
                 '',
                 [
-                  'arn:aws:ssm:',
+                  'arn:',
+                  { Ref: 'AWS::Partition' },
+                  ':ssm:',
                   { Ref: 'AWS::Region' },
                   ':',
                   { Ref: 'AWS::AccountId' },

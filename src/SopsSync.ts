@@ -504,7 +504,8 @@ export namespace Permissions {
   }
 
   export function keysFromSopsContent(ctx: Construct, c: string): IKey[] {
-    const regexKey = /arn:aws:kms:[a-z0-9-]+:[\d]+:key\/[a-z0-9-]+/g;
+    const regexKey =
+      /arn:aws(?:-[a-z]+)*:kms:[a-z0-9-]+:[\d]+:key\/[a-z0-9-]+/g;
     const resultsKey = c.match(regexKey);
     if (resultsKey !== null) {
       return resultsKey.map((result, index) =>
@@ -515,7 +516,8 @@ export namespace Permissions {
   }
 
   export function keysFromSopsContentAlias(ctx: Construct, c: string): IKey[] {
-    const regexAlias = /arn:aws:kms:[a-z0-9-]+:[\d]+:alias\/[a-zA-Z0-9/-]+/g;
+    const regexAlias =
+      /arn:aws(?:-[a-z]+)*:kms:[a-z0-9-]+:[\d]+:alias\/[a-zA-Z0-9/-]+/g;
     const resultsAlias = c.match(regexAlias);
     if (resultsAlias !== null) {
       return resultsAlias.map((result, index) =>
@@ -619,11 +621,13 @@ export namespace Permissions {
       putPolicy.addStatements(
         new PolicyStatement({
           actions: ['ssm:PutParameter'],
-          resources: paramSlices[i].map(
-            (param) =>
-              `arn:aws:ssm:${Stack.of(ctx).region}:${
-                Stack.of(ctx).account
-              }:parameter${param.startsWith('/') ? param : `/${param}`}`,
+          resources: paramSlices[i].map((param) =>
+            Stack.of(ctx).formatArn({
+              service: 'ssm',
+              resource: 'parameter',
+              resourceName: param.startsWith('/') ? param.slice(1) : param,
+              arnFormat: ArnFormat.SLASH_RESOURCE_NAME,
+            }),
           ),
         }),
       );
