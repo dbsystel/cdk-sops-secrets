@@ -15,7 +15,11 @@ exports[`parameters 1 parameter - full snapshot 1`] = `
               "Fn::Join": [
                 "",
                 [
-                  "arn:aws:ssm:",
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition",
+                  },
+                  ":ssm:",
                   {
                     "Ref": "AWS::Region",
                   },
