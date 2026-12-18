@@ -11,6 +11,25 @@ export interface JSONObject {
 
 export type StructuredFileFormat = 'json' | 'yaml' | 'dotenv';
 
+function flattenValue(
+  value: unknown,
+  key: string,
+  result: JSONObject,
+  keySeparator: string,
+): void {
+  if (Array.isArray(value)) {
+    // Nested arrays are flattened element by element (`key[0][1]`), like the
+    // sync lambda does at deploy time.
+    value.forEach((item, index) => {
+      flattenValue(item, `${key}[${index}]`, result, keySeparator);
+    });
+  } else if (value !== null && typeof value === 'object') {
+    flattenJSON(value as JSONObject, key, result, keySeparator);
+  } else {
+    result[key] = value;
+  }
+}
+
 function flattenJSON(
   data: JSONObject,
   parentKey: string = '',
@@ -18,27 +37,8 @@ function flattenJSON(
   keySeparator = '',
 ): JSONObject {
   for (const key of Object.keys(data)) {
-    const value = data[key];
     const newKey = parentKey ? `${parentKey}${keySeparator}${key}` : key;
-
-    if (Array.isArray(value)) {
-      value.forEach((item, index) => {
-        const arrayKey = `${newKey}[${index}]`;
-        if (item !== null && typeof item === 'object' && !Array.isArray(item)) {
-          flattenJSON(item as JSONObject, arrayKey, result, keySeparator);
-        } else {
-          result[arrayKey] = item;
-        }
-      });
-    } else if (
-      value !== null &&
-      typeof value === 'object' &&
-      !Array.isArray(value)
-    ) {
-      flattenJSON(value as JSONObject, newKey, result, keySeparator);
-    } else {
-      result[newKey] = value;
-    }
+    flattenValue(data[key], newKey, result, keySeparator);
   }
   return result;
 }

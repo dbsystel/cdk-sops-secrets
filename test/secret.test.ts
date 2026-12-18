@@ -2,6 +2,9 @@
 //
 // SPDX-License-Identifier: Apache-2.0
 
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import {
   App,
   CfnParameter,
@@ -739,6 +742,63 @@ test('MultiStringParameter keeps parameter tokens in the sync trigger', () => {
       'Fn::Join': Match.arrayWith([Match.arrayWith([{ Ref: 'Description' }])]),
     },
   });
+});
+
+test('Multiple parameters from yaml file with nested arrays use the names the sync lambda writes (#1425)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sops-multi-'));
+  const sopsFilePath = path.join(dir, 'nested-arrays.yaml');
+  fs.writeFileSync(
+    sopsFilePath,
+    [
+      'servers:',
+      '  - name: ENC[AES256_GCM,data:YQ==,type:str]',
+      '    ports:',
+      '      - number: ENC[AES256_GCM,data:ODA=,type:str]',
+      'matrix:',
+      '  - - ENC[AES256_GCM,data:eA==,type:str]',
+      '    - ENC[AES256_GCM,data:eQ==,type:str]',
+      'sops:',
+      '  version: 3.8.1',
+      '',
+    ].join('\n'),
+  );
+  const app = new App();
+  const stack = new Stack(app, 'ParameterIntegration', {
+    env: { account: '111122223333', region: 'eu-central-1' },
+  });
+  new MultiStringParameter(stack, 'SopsSecret1', {
+    sopsFilePath,
+    encryptionKey: Key.fromKeyArn(
+      stack,
+      'Key',
+      'arn:aws:kms:eu-central-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab',
+    ),
+  });
+  const template = Template.fromStack(stack);
+
+  // The sync lambda flattens nested arrays element by element and collapses
+  // every doubled separator (strings.ReplaceAll in lambda/handle.go), so these
+  // are the parameters it writes and the ARNs it needs ssm:PutParameter on.
+  const expected = [
+    '/servers/0/name',
+    '/servers/0/ports/0/number',
+    '/matrix/0/0',
+    '/matrix/0/1',
+  ];
+  const names = Object.values(
+    template.findResources('AWS::SSM::Parameter'),
+  ).map((resource) => resource.Properties.Name);
+  expect(names.sort()).toEqual([...expected].sort());
+
+  const putResources = JSON.stringify(
+    template.findResources('AWS::IAM::ManagedPolicy'),
+  );
+  expected.forEach((name) =>
+    expect(putResources).toContain(
+      `"arn:aws:ssm:eu-central-1:111122223333:parameter${name}"`,
+    ),
+  );
+  expect(putResources).not.toContain('//');
 });
 
 test('Multiple parameters from yaml file with custom key structure', () => {

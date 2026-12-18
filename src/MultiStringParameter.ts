@@ -58,10 +58,12 @@ export class MultiStringParameter extends Construct {
         if (fixedKey.endsWith(this.keySeparator)) {
           fixedKey = fixedKey.slice(0, -1);
         }
-        fixedKey = fixedKey.replace(
-          this.keySeparator + this.keySeparator,
-          this.keySeparator,
-        );
+        // Collapse every doubled separator, like strings.ReplaceAll in the
+        // sync lambda; otherwise the generated IAM policy names a different
+        // parameter than the one the lambda writes.
+        fixedKey = fixedKey
+          .split(this.keySeparator + this.keySeparator)
+          .join(this.keySeparator);
 
         // The secret name can contain ASCII letters, numbers, and the following characters: /_+=.@-
         const allowedChars = '/_+=.@-';
